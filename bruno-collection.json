@@ -1,0 +1,186 @@
+{
+  "version": "1",
+  "name": "Sitemap Crawler API",
+  "type": "collection",
+  "ignore": [],
+  "folders": [],
+  "environments": [
+    {
+      "id": "env-1",
+      "name": "Local Development",
+      "data": {
+        "baseUrl": "http://localhost:3000"
+      }
+    }
+  ],
+  "requests": [
+    {
+      "id": "req-1",
+      "name": "Health Check",
+      "type": "http",
+      "method": "GET",
+      "url": "{{baseUrl}}/",
+      "headers": [],
+      "params": [],
+      "body": {
+        "mode": "none"
+      },
+      "tests": [],
+      "docs": "Check if the API is running and get available endpoints"
+    },
+    {
+      "id": "req-2",
+      "name": "Get Incoming Links",
+      "type": "http",
+      "method": "POST",
+      "url": "{{baseUrl}}/api/incoming",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "mode": "json",
+        "json": "{\n  \"url\": \"https://www.edzy.ai/about\"\n}"
+      },
+      "tests": [],
+      "docs": "Get all pages that link to a specific URL"
+    },
+    {
+      "id": "req-3",
+      "name": "Get Outgoing Links",
+      "type": "http",
+      "method": "POST",
+      "url": "{{baseUrl}}/api/outgoing",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "mode": "json",
+        "json": "{\n  \"url\": \"https://www.edzy.ai/home\"\n}"
+      },
+      "tests": [],
+      "docs": "Get all links from a specific page, classified as internal or external"
+    },
+    {
+      "id": "req-4",
+      "name": "Get Top Linked Pages",
+      "type": "http",
+      "method": "POST",
+      "url": "{{baseUrl}}/api/top",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "mode": "json",
+        "json": "{\n  \"n\": 5\n}"
+      },
+      "tests": [],
+      "docs": "Get the top N pages with the most incoming links"
+    },
+    {
+      "id": "req-5",
+      "name": "Start Crawling",
+      "type": "http",
+      "method": "POST",
+      "url": "{{baseUrl}}/api/crawl",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "mode": "json",
+        "json": "{\n  \"sitemapUrl\": \"https://www.edzy.ai/sitemap.xml\"\n}"
+      },
+      "tests": [],
+      "docs": "Start the crawling process (runs in background)"
+    },
+    {
+      "id": "req-6",
+      "name": "Get Crawl Status",
+      "type": "http",
+      "method": "GET",
+      "url": "{{baseUrl}}/api/status",
+      "headers": [],
+      "params": [],
+      "body": {
+        "mode": "none"
+      },
+      "tests": [],
+      "docs": "Get current crawl statistics and status"
+    },
+    {
+      "id": "req-7",
+      "name": "Test Invalid URL - Incoming",
+      "type": "http",
+      "method": "POST",
+      "url": "{{baseUrl}}/api/incoming",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "mode": "json",
+        "json": "{\n  \"url\": \"invalid-url\"\n}"
+      },
+      "tests": [],
+      "docs": "Test error handling for invalid URL format"
+    },
+    {
+      "id": "req-8",
+      "name": "Test Missing URL - Outgoing",
+      "type": "http",
+      "method": "POST",
+      "url": "{{baseUrl}}/api/outgoing",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "mode": "json",
+        "json": "{}"
+      },
+      "tests": [],
+      "docs": "Test error handling for missing URL parameter"
+    },
+    {
+      "id": "req-9",
+      "name": "Test Invalid N Parameter - Top",
+      "type": "http",
+      "method": "POST",
+      "url": "{{baseUrl}}/api/top",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "mode": "json",
+        "json": "{\n  \"n\": 150\n}"
+      },
+      "tests": [],
+      "docs": "Test error handling for invalid N parameter (too large)"
+    }
+  ]
+}
